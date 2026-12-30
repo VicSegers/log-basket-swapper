@@ -12,6 +12,7 @@ import net.runelite.api.GameState;
 import net.runelite.api.KeyCode;
 import net.runelite.api.Menu;
 import net.runelite.api.MenuEntry;
+import net.runelite.api.Player;
 import net.runelite.api.events.PostMenuSort;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.client.config.ConfigManager;
@@ -101,7 +102,13 @@ public class LogBasketSwapperPlugin extends Plugin {
       return;
     }
 
-    int playerRegionID = client.getLocalPlayer().getWorldLocation().getRegionID();
+    Player player = client.getLocalPlayer();
+
+    if (player == null) {
+      return;
+    }
+
+    int playerRegionID = player.getWorldLocation().getRegionID();
 
     if (!isAtEnabledSawmill(playerRegionID)) {
       return;
